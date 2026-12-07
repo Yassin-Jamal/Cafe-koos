@@ -61,6 +61,20 @@ wordt daaruit gegenereerd, dus die niet met de hand bewerken.
 `js/app.js`. Die array voedt de "Vandaag geopend"-regel in de hero en de footer, en markeert de
 juiste dag op de contactpagina. Pas ze allebei aan.
 
+**Feestdagen** — losse dagen die van het weekschema afwijken staan in `FEESTDAGEN` in
+`js/app.js`, en als lijstje in `parts/_footer.html`. Zonder die eerste zou de site op 1e kerstdag
+"Vandaag geopend" melden terwijl de deur dicht is:
+
+```js
+const FEESTDAGEN = {
+  '2026-12-25': { closed: true },             // dicht
+  '2026-12-31': { label: '15:00 – 20:00' }    // afwijkende tijden
+};
+```
+
+Een feestdag waarop gewoon de normale tijden gelden hoeft er niet in. Oude data mogen blijven
+staan, die worden toch nooit meer geraakt — maar het footerlijstje moet je zelf bijwerken.
+
 **Evenementen** — de lijst `EVENTS` bovenin `js/events.js`. Eén optreden ziet er zo uit:
 
 ```js
@@ -69,9 +83,13 @@ juiste dag op de contactpagina. Pas ze allebei aan.
   tijd: '18.00',              // zoals het op de poster staat
   soort: 'Live',              // wordt het gouden labeltje
   naam: 'THE ACETONES',
-  wat: '60ties garagerock/punk'   // mag leeg
+  wat: '60ties garagerock/punk',  // mag leeg
+  poster: 'images/poster.webp'    // mag weg als er geen poster is
 }
 ```
+
+Heb je een poster, zet het bestand dan in `images/` en verwijs ernaar met `poster`. Hij komt als
+klein plaatje naast het optreden te staan en gaat bij een klik schermvullend open.
 
 De volgorde in de lijst maakt niet uit, er wordt op datum gesorteerd. **Voorbije optredens
 verdwijnen vanzelf** — een optreden blijft de hele dag zelf nog staan en valt de dag erna weg. Is

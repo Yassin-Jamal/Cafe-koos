@@ -27,8 +27,23 @@ function initMobileMenu() {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 }
 
+/* Dagen die afwijken van het weekschema. Zonder deze lijst zou de site op
+   1e kerstdag "Vandaag geopend" melden terwijl de deur dicht is.
+   Een dag die gewoon de normale tijden aanhoudt hoeft hier niet in. */
+const FEESTDAGEN = {
+  '2026-12-25': { closed: true },              // 1e kerstdag
+  '2026-12-31': { label: '15:00 – 20:00' }     // oudjaar, eerder dicht
+};
+
+function vandaagISO(d) {
+  return d.getFullYear() + '-' +
+    String(d.getMonth() + 1).padStart(2, '0') + '-' +
+    String(d.getDate()).padStart(2, '0');
+}
+
 function initTodayHours() {
-  const today = OPENING_HOURS[new Date().getDay()];
+  const nu = new Date();
+  const today = Object.assign({}, OPENING_HOURS[nu.getDay()], FEESTDAGEN[vandaagISO(nu)] || {});
   const text = today.closed ? 'Vandaag gesloten' : 'Vandaag geopend: ' + today.label;
   document.querySelectorAll('[data-today-hours]').forEach(el => { el.textContent = text; });
 
